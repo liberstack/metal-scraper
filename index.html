@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metals Market</title>
+<style>
+:root{color-scheme:light dark;--bg:#e9ecee;--card:#fff;--ink:#17212b;--mute:#5d6975;--line:#c9d0d6;--up:#087a4b;--down:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#151b21;--card:#1e262e;--ink:#e8edf1;--mute:#98a5b1;--line:#35414c;--up:#4fd197;--down:#ff8a80}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding:2rem 1rem}
+main{max-width:64rem;margin:auto}
+h1{font-size:2rem;font-stretch:condensed;line-height:1.1}
+p,small{color:var(--mute)}
+nav{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);padding:.35rem .8rem;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#fx{margin-left:auto}
+.export{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.export a{background:var(--ink);color:var(--bg);border:1px solid var(--ink);padding:.45rem 1rem;font-weight:700;text-decoration:none}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.75rem}
+article{background:var(--card);border-top:6px solid var(--metal);padding:1rem;font-variant-numeric:tabular-nums}
+header{display:flex;justify-content:space-between;align-items:start}
+header b{font:700 2.2rem/1 Georgia,serif}
+h2{font-size:1rem}
+.price{font-size:1.6rem;font-weight:700;margin-top:.75rem}
+.up{color:var(--up)}.down{color:var(--down)}
+svg{width:100%;height:40px;margin:.5rem 0}
+polyline{fill:none;stroke:var(--mute);stroke-width:1.5;vector-effect:non-scaling-stroke}
+footer{margin-top:2rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Metals Market</h1>
+<p id="status">Carregando preços…</p>
+<div class="export">
+<a href="data/report.csv" download="metais.csv">Exportar CSV</a>
+<a href="data/report.json" download="metais.json">Exportar JSON</a>
+</div>
+<nav id="filters"><button id="fx">Ver em R$</button></nav>
+<div id="grid"></div>
+<footer><small>Fontes: Yahoo Finance (contratos futuros, diário) e FRED/FMI (média mensal). Somente informativo.</small></footer>
+</main>
+<script>
+const COLORS={Au:'#c9a227',Ag:'#a8b2bd',Pt:'#8fa3ad',Pd:'#9b948a',Cu:'#b8683d',Al:'#8d9fb3',Ni:'#7f8f6e',Zn:'#6f8796',Sn:'#a59f93',Fe:'#8a4b3a',HRC:'#4a5560'};
+const $=s=>document.querySelector(s);
+let report,group='Todos',brl=false;
+
+const money=v=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:brl?'BRL':'USD'}).format(brl?v*report.usd_brl:v);
+const day=d=>d.split('-').reverse().join('/');
+
+function spark(history){
+  if(history.length<2)return '';
+  const v=history.map(h=>h[1]),min=Math.min(...v),range=Math.max(...v)-min||1;
+  const pts=v.map((n,i)=>`${i/(v.length-1)*100},${38-(n-min)/range*36}`).join(' ');
+  return `<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}"/></svg>`;
+}
+
+function card(m){
+  const dir=m.change_pct>0?'up':m.change_pct<0?'down':'';
+  const monthly=m.source==='fred';
+  return `<article style="--metal:${COLORS[m.symbol]}">
+    <header><h2>${m.name}<br><small>${m.group}</small></h2><b>${m.symbol}</b></header>
+    <div class="price">${money(m.price)}</div>
+    <small>por ${m.unit}</small>
+    <div class="${dir}">${m.change_pct>0?'+':''}${m.change_pct.toLocaleString('pt-BR')}% no ${monthly?'mês':'dia'}</div>
+    ${spark(m.history)}
+    <small>${monthly?'Média mensal de '+day(m.date).slice(3):'Cotação de '+day(m.date)}${m.stale?' (fonte indisponível, dado antigo)':''}</small>
+  </article>`;
+}
+
+function render(){
+  $('#grid').innerHTML=report.metals.filter(m=>group==='Todos'||m.group===group).map(card).join('');
+  document.querySelectorAll('[data-group]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.group===group));
+  $('#fx').textContent=brl?'Ver em US$':'Ver em R$';
+}
+
+fetch('data/report.json',{cache:'no-store'})
+  .then(r=>{if(!r.ok)throw Error(r.status);return r.json()})
+  .then(data=>{
+    report=data;
+    if(!data.metals.length){$('#status').textContent='Ainda sem dados. Rode o workflow "pipeline" na aba Actions.';return}
+    $('#status').textContent='Atualizado em '+new Date(data.updated_at).toLocaleString('pt-BR')+(data.usd_brl?'. Dólar a R$ '+data.usd_brl.toFixed(2).replace('.',','):'');
+    ['Todos',...new Set(data.metals.map(m=>m.group))].forEach(g=>{
+      const b=document.createElement('button');
+      b.textContent=b.dataset.group=g;
+      b.onclick=()=>{group=g;render()};
+      $('#fx').before(b);
+    });
+    $('#fx').hidden=!data.usd_brl;
+    $('#fx').onclick=()=>{brl=!brl;render()};
+    render();
+  })
+  .catch(()=>$('#status').textContent='Não consegui ler data/report.json. Abra por um servidor: python -m http.server');
+</script>
+</body>
+</html>

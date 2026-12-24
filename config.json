@@ -1,0 +1,16 @@
+{
+  "fx": "BRL=X",
+  "metals": [
+    {"name":"Ouro","symbol":"Au","group":"Preciosos","source":"yahoo","id":"GC=F","unit":"oz troy"},
+    {"name":"Prata","symbol":"Ag","group":"Preciosos","source":"yahoo","id":"SI=F","unit":"oz troy"},
+    {"name":"Platina","symbol":"Pt","group":"Preciosos","source":"yahoo","id":"PL=F","unit":"oz troy"},
+    {"name":"Paládio","symbol":"Pd","group":"Preciosos","source":"yahoo","id":"PA=F","unit":"oz troy"},
+    {"name":"Cobre","symbol":"Cu","group":"Industriais","source":"yahoo","id":"HG=F","unit":"lb"},
+    {"name":"Alumínio","symbol":"Al","group":"Industriais","source":"yahoo","id":"ALI=F","unit":"t"},
+    {"name":"Níquel","symbol":"Ni","group":"Industriais","source":"fred","id":"PNICKUSDM","unit":"t"},
+    {"name":"Zinco","symbol":"Zn","group":"Industriais","source":"fred","id":"PZINCUSDM","unit":"t"},
+    {"name":"Estanho","symbol":"Sn","group":"Industriais","source":"fred","id":"PTINUSDM","unit":"t"},
+    {"name":"Minério de ferro","symbol":"Fe","group":"Siderúrgicos","source":"fred","id":"PIORECRUSDM","unit":"t"},
+    {"name":"Aço (bobina a quente)","symbol":"HRC","group":"Siderúrgicos","source":"yahoo","id":"HRC=F","unit":"t curta"}
+  ]
+}
