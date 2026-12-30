@@ -1,12 +1,12 @@
 ﻿name;symbol;group;price;unit;change_pct;date;source;stale
-Ouro;Au;Preciosos;3559,0;oz troy;-0,15;2026-12-30;yahoo;False
-Prata;Ag;Preciosos;41,23;oz troy;0,24;2026-12-30;yahoo;False
-Platina;Pt;Preciosos;1379,9;oz troy;-0,86;2026-12-30;yahoo;False
-Paládio;Pd;Preciosos;910,0;oz troy;-0,33;2026-12-30;yahoo;False
-Cobre;Cu;Industriais;5,4415;lb;1,18;2026-12-30;yahoo;False
-Alumínio;Al;Industriais;2570,25;t;-3,74;2026-12-30;yahoo;False
+Ouro;Au;Preciosos;3528,6001;oz troy;-1,0;2026-12-30;yahoo;False
+Prata;Ag;Preciosos;40,485;oz troy;-1,58;2026-12-30;yahoo;False
+Platina;Pt;Preciosos;1368,7;oz troy;-1,67;2026-12-30;yahoo;False
+Paládio;Pd;Preciosos;893,5;oz troy;-2,14;2026-12-30;yahoo;False
+Cobre;Cu;Industriais;5,4755;lb;1,81;2026-12-30;yahoo;False
+Alumínio;Al;Industriais;2570,75;t;-3,72;2026-12-30;yahoo;False
 Níquel;Ni;Industriais;15645,9229;t;1,36;2026-11-01;fred;False
 Zinco;Zn;Industriais;3734,8552;t;-2,17;2026-11-01;fred;False
 Estanho;Sn;Industriais;44150,9167;t;-14,6;2026-11-01;fred;False
 Minério de ferro;Fe;Siderúrgicos;93,4238;t;-0,94;2026-11-01;fred;False
-Aço (bobina a quente);HRC;Siderúrgicos;1492,0;t curta;5,0;2026-12-29;yahoo;False
+Aço (bobina a quente);HRC;Siderúrgicos;1483,0;t curta;4,36;2026-12-30;yahoo;False

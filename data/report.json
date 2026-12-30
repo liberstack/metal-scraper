@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-30T04:22:32+00:00",
- "usd_brl": 5.6739,
+ "updated_at": "2026-12-30T18:54:47+00:00",
+ "usd_brl": 5.7234,
  "metals": [
   {
    "name": "Ouro",
@@ -9,7 +9,7 @@
    "source": "yahoo",
    "id": "GC=F",
    "unit": "oz troy",
-   "price": 3559.0,
+   "price": 3528.6001,
    "date": "2026-12-30",
    "history": [
     [
@@ -130,10 +130,10 @@
     ],
     [
      "2026-12-30",
-     3559.0
+     3528.6001
     ]
    ],
-   "change_pct": -0.15,
+   "change_pct": -1.0,
    "stale": false
   },
   {
@@ -143,7 +143,7 @@
    "source": "yahoo",
    "id": "SI=F",
    "unit": "oz troy",
-   "price": 41.23,
+   "price": 40.485,
    "date": "2026-12-30",
    "history": [
     [
@@ -264,10 +264,10 @@
     ],
     [
      "2026-12-30",
-     41.23
+     40.485
     ]
    ],
-   "change_pct": 0.24,
+   "change_pct": -1.58,
    "stale": false
   },
   {
@@ -277,7 +277,7 @@
    "source": "yahoo",
    "id": "PL=F",
    "unit": "oz troy",
-   "price": 1379.9,
+   "price": 1368.7,
    "date": "2026-12-30",
    "history": [
     [
@@ -398,10 +398,10 @@
     ],
     [
      "2026-12-30",
-     1379.9
+     1368.7
     ]
    ],
-   "change_pct": -0.86,
+   "change_pct": -1.67,
    "stale": false
   },
   {
@@ -411,7 +411,7 @@
    "source": "yahoo",
    "id": "PA=F",
    "unit": "oz troy",
-   "price": 910.0,
+   "price": 893.5,
    "date": "2026-12-30",
    "history": [
     [
@@ -532,10 +532,10 @@
     ],
     [
      "2026-12-30",
-     910.0
+     893.5
     ]
    ],
-   "change_pct": -0.33,
+   "change_pct": -2.14,
    "stale": false
   },
   {
@@ -545,7 +545,7 @@
    "source": "yahoo",
    "id": "HG=F",
    "unit": "lb",
-   "price": 5.4415,
+   "price": 5.4755,
    "date": "2026-12-30",
    "history": [
     [
@@ -666,10 +666,10 @@
     ],
     [
      "2026-12-30",
-     5.4415
+     5.4755
     ]
    ],
-   "change_pct": 1.18,
+   "change_pct": 1.81,
    "stale": false
   },
   {
@@ -679,7 +679,7 @@
    "source": "yahoo",
    "id": "ALI=F",
    "unit": "t",
-   "price": 2570.25,
+   "price": 2570.75,
    "date": "2026-12-30",
    "history": [
     [
@@ -800,10 +800,10 @@
     ],
     [
      "2026-12-30",
-     2570.25
+     2570.75
     ]
    ],
-   "change_pct": -3.74,
+   "change_pct": -3.72,
    "stale": false
   },
   {
@@ -1253,13 +1253,9 @@
    "source": "yahoo",
    "id": "HRC=F",
    "unit": "t curta",
-   "price": 1492.0,
-   "date": "2026-12-29",
+   "price": 1483.0,
+   "date": "2026-12-30",
    "history": [
-    [
-     "2026-11-16",
-     1354.0
-    ],
     [
      "2026-11-17",
      1354.0
@@ -1374,10 +1370,14 @@
     ],
     [
      "2026-12-29",
-     1492.0
+     1421.0
+    ],
+    [
+     "2026-12-30",
+     1483.0
     ]
    ],
-   "change_pct": 5.0,
+   "change_pct": 4.36,
    "stale": false
   }
  ]
