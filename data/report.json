@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-31T19:18:40+00:00",
- "usd_brl": 5.7164,
+ "updated_at": "2027-01-01T04:49:00+00:00",
+ "usd_brl": 5.7166,
  "metals": [
   {
    "name": "Ouro",
@@ -9,7 +9,7 @@
    "source": "yahoo",
    "id": "GC=F",
    "unit": "oz troy",
-   "price": 3590.3,
+   "price": 3588.8999,
    "date": "2026-12-31",
    "history": [
     [
@@ -130,10 +130,10 @@
     ],
     [
      "2026-12-31",
-     3590.3
+     3588.8999
     ]
    ],
-   "change_pct": 1.6,
+   "change_pct": 1.56,
    "stale": false
   },
   {
@@ -143,7 +143,7 @@
    "source": "yahoo",
    "id": "SI=F",
    "unit": "oz troy",
-   "price": 42.65,
+   "price": 42.54,
    "date": "2026-12-31",
    "history": [
     [
@@ -264,10 +264,10 @@
     ],
     [
      "2026-12-31",
-     42.65
+     42.54
     ]
    ],
-   "change_pct": 5.9,
+   "change_pct": 5.63,
    "stale": false
   },
   {
@@ -277,7 +277,7 @@
    "source": "yahoo",
    "id": "PL=F",
    "unit": "oz troy",
-   "price": 1455.1,
+   "price": 1450.9,
    "date": "2026-12-31",
    "history": [
     [
@@ -398,10 +398,10 @@
     ],
     [
      "2026-12-31",
-     1455.1
+     1450.9
     ]
    ],
-   "change_pct": 5.5,
+   "change_pct": 5.2,
    "stale": false
   },
   {
@@ -411,7 +411,7 @@
    "source": "yahoo",
    "id": "PA=F",
    "unit": "oz troy",
-   "price": 954.0,
+   "price": 951.5,
    "date": "2026-12-31",
    "history": [
     [
@@ -532,10 +532,10 @@
     ],
     [
      "2026-12-31",
-     954.0
+     951.5
     ]
    ],
-   "change_pct": 7.76,
+   "change_pct": 7.48,
    "stale": false
   },
   {
@@ -545,7 +545,7 @@
    "source": "yahoo",
    "id": "HG=F",
    "unit": "lb",
-   "price": 6.036,
+   "price": 6.026,
    "date": "2026-12-31",
    "history": [
     [
@@ -666,10 +666,10 @@
     ],
     [
      "2026-12-31",
-     6.036
+     6.026
     ]
    ],
-   "change_pct": 11.11,
+   "change_pct": 10.92,
    "stale": false
   },
   {
